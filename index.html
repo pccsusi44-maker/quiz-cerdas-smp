@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Cerdas SMP</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>🎓 Quiz Cerdas</h2>
+
+        <nav>
+            <button onclick="kembaliKeAwal()">🏠 Beranda</button>
+            <button onclick="tampilkanDashboard()">📊 Dashboard</button>
+            <button onclick="tampilkanKategori()">📝 Mulai Kuis</button>
+        </nav>
+
+        <p class="sidebar-footer">Quiz Cerdas SMP © 2026</p>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Quiz Cerdas SMP</h1>
+                <p>Belajar sambil bermain, raih prestasi!</p>
+            </div>
+            <div class="user-profile">👤 Siswa</div>
+        </header>
+
+        <section id="home" class="container">
+            <div class="welcome-card">
+                <h1>Selamat Datang! 👋</h1>
+                <p>Siap menguji kemampuan dan menambah pengetahuanmu hari ini?</p>
+                <button onclick="tampilkanKategori()">Mulai Bermain 🚀</button>
+            </div>
+        </section>
+
+        <section id="dashboard" class="container hidden">
+            <h2>📊 Dashboard</h2>
+            <p>Ringkasan aktivitas kuis kamu.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>📚</h3>
+                    <p>Total Kategori</p>
+                    <h2 id="totalKategori">6</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>❓</h3>
+                    <p>Total Soal</p>
+                    <h2 id="totalSoal">18</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>⭐</h3>
+                    <p>Skor Terakhir</p>
+                    <h2 id="skorTerakhir">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>🏆</h3>
+                    <p>Kuis Selesai</p>
+                    <h2 id="kuisSelesai">0</h2>
+                </div>
+            </div>
+
+            <div class="dashboard-info">
+                <h3>Yuk, mulai belajar!</h3>
+                <p>Pilih kategori dan jawab pertanyaan untuk mendapatkan skor terbaik.</p>
+                <button onclick="tampilkanKategori()">Pilih Kategori</button>
+            </div>
+        </section>
+
+        <section id="kategori" class="container hidden">
+            <h2>📝 Pilih Kategori Kuis</h2>
+            <p>Pilih pelajaran yang ingin kamu mainkan.</p>
+            <div id="daftarKategori" class="kategori-grid"></div>
+        </section>
+
+        <section id="kuis" class="container hidden">
+            <div class="quiz-card">
+                <div class="info-kuis">
+                    <span id="nomorSoal"></span>
+                    <span id="skor">Skor: 0</span>
+                </div>
+
+                <h2 id="pertanyaan"></h2>
+                <div id="pilihanJawaban"></div>
+                <p id="pesan"></p>
+
+                <button id="tombolLanjut" class="hidden" onclick="soalBerikutnya()">
+                    Soal Berikutnya →
+                </button>
+            </div>
+        </section>
+
+        <section id="hasil" class="container hidden">
+            <div class="result-card">
+                <h2>🎉 Kuis Selesai!</h2>
+                <h1 id="nilaiAkhir"></h1>
+                <p id="pesanHasil"></p>
+
+                <button onclick="tampilkanKategori()">Main Lagi</button>
+                <button onclick="tampilkanDashboard()">Lihat Dashboard</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>
