@@ -1,157 +1,192 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Cerdas SMP</title>
-    <link rel="stylesheet" href="./style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Cerdas SMP</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-icon">🎓</div>
+      <span class="welcome-label">SELAMAT DATANG DI</span>
+      <h1>Quiz Cerdas SMP</h1>
+      <p>Masukkan nama terlebih dahulu untuk memulai perjalanan belajarmu.</p>
+      <form id="loginForm">
+        <label for="namaSiswa">Nama siswa</label>
+        <input id="namaSiswa" type="text" maxlength="35" placeholder="Masukkan nama kamu" required>
+        <button class="login-button" type="submit">Mulai Belajar 🚀</button>
+      </form>
+    </div>
+  </section>
 
-    <!-- SIDEBAR -->
+  <div id="app" class="app-shell hidden">
     <aside class="sidebar">
-        <h2>🎓 Quiz Cerdas</h2>
-
-        <nav>
-            <button onclick="kembaliKeAwal()">🏠 Beranda</button>
-            <button onclick="tampilkanDashboard()">📊 Dashboard</button>
-            <button onclick="tampilkanKategori()">📝 Mulai Kuis</button>
-        </nav>
-
-        <p class="sidebar-footer">Quiz Cerdas SMP © 2026</p>
+      <h2>🎓 Quiz Cerdas SMP</h2>
+      <nav>
+        <button onclick="kembaliKeAwal()">🏠 Beranda</button>
+        <button onclick="tampilkanDashboard()">📊 Dashboard</button>
+        <button onclick="tampilkanKategori()">📝 Kategori</button>
+        <button onclick="bukaRiwayat()">🕘 Riwayat</button>
+        <button onclick="bukaPencapaian()">🏆 Pencapaian</button>
+      </nav>
+      <p class="sidebar-footer">Quiz Cerdas SMP © 2026</p>
     </aside>
 
-    <!-- KONTEN UTAMA -->
     <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Quiz Cerdas SMP</h1>
+          <p>Belajar sambil bermain, raih prestasi!</p>
+        </div>
+        <div class="user-profile">
+          👤 <span id="namaAktif">Siswa</span>
+          <button class="logout-button" onclick="gantiSiswa()">Ganti</button>
+        </div>
+      </header>
 
-        <!-- HEADER -->
-        <header class="topbar">
-            <div>
-                <h1>Quiz Cerdas SMP</h1>
-                <p>Belajar sambil bermain, raih prestasi!</p>
-            </div>
+      <section id="home" class="container">
+        <div class="welcome-card">
+          <span class="welcome-label">HALO, <span id="namaBeranda">SISWA</span>!</span>
+          <h1>Siap Mengasah Kemampuan? 👋</h1>
+          <p>Pilih pelajaran, selesaikan tantangan di setiap level, dan kumpulkan pencapaianmu.</p>
+          <button onclick="tampilkanKategori()">Mulai Bermain 🚀</button>
+        </div>
+        <div class="home-info">
+          <div><span>📚</span><strong>6 Kategori</strong><small>Pilihan pelajaran</small></div>
+          <div><span>🎯</span><strong>4 Level</strong><small>Pemula sampai Master</small></div>
+          <div><span>🏆</span><strong>Naik Level</strong><small>Raih nilai minimal 80</small></div>
+        </div>
+      </section>
 
-            <div class="user-profile">👤 Siswa</div>
-        </header>
-
-        <!-- BERANDA -->
-        <section id="home" class="container">
-            <div class="welcome-card">
-                <h1>Selamat Datang! 👋</h1>
-                <p>
-                    Siap menguji kemampuan dan menambah
-                    pengetahuanmu hari ini?
-                </p>
-
-                <button onclick="tampilkanKategori()">
-                    Mulai Bermain 🚀
-                </button>
-            </div>
-        </section>
-
-        <!-- DASHBOARD -->
-        <section id="dashboard" class="container hidden">
+      <section id="dashboard" class="container hidden">
+        <div class="page-heading">
+          <div>
             <h2>📊 Dashboard</h2>
-            <p>Ringkasan aktivitas kuis kamu.</p>
+            <p>Ringkasan aktivitas dan perkembangan belajarmu.</p>
+          </div>
+          <span id="levelBadge" class="level-badge">🌱 Pemula</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-icon">📚</span><p>Total Kategori</p><h2 id="totalKategori">6</h2></div>
+          <div class="stat-card"><span class="stat-icon">🎯</span><p>Level Terbuka</p><h2 id="levelTerbuka">1/4</h2></div>
+          <div class="stat-card"><span class="stat-icon">⭐</span><p>Skor Terakhir</p><h2 id="skorTerakhir">0</h2></div>
+          <div class="stat-card"><span class="stat-icon">🏆</span><p>Kuis Selesai</p><h2 id="kuisSelesai">0</h2></div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="panel">
+            <h3>📈 Progress Nilai per Kategori</h3>
+            <div id="grafikNilai" class="progress-list"></div>
+          </div>
+          <div class="panel">
+            <h3>🏅 Pencapaian</h3>
+            <div id="daftarPrestasi" class="achievement-list"></div>
+          </div>
+        </div>
+        <div class="panel history-panel">
+          <div class="panel-heading">
+            <h3>🕘 Aktivitas Terbaru</h3>
+            <button class="text-button" onclick="bukaRiwayat()">Lihat Semua →</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Kategori</th><th>Level</th><th>Jawaban Benar</th><th>Nilai</th><th>Tanggal</th></tr>
+              </thead>
+              <tbody id="riwayatDashboard"></tbody>
+            </table>
+          </div>
+        </div>
+        <button class="primary-button" onclick="tampilkanKategori()">Pilih Kategori</button>
+      </section>
 
-            <div class="stats-grid">
+      <section id="kategori" class="container hidden">
+        <div class="page-heading">
+          <div><h2>📝 Pilih Kategori Kuis</h2><p>Pilih pelajaran yang ingin kamu mainkan.</p></div>
+        </div>
+        <div id="daftarKategori" class="kategori-grid"></div>
+      </section>
 
-                <div class="stat-card">
-                    <h3>📚</h3>
-                    <p>Total Kategori</p>
-                    <h2 id="totalKategori">6</h2>
-                </div>
+      <section id="level" class="container hidden">
+        <div class="page-heading">
+          <div>
+            <h2 id="judulLevel">🎯 Pilih Level</h2>
+            <p>Setiap level berisi 10 soal. Dapatkan nilai minimal 80 untuk membuka level berikutnya.</p>
+          </div>
+        </div>
+        <div id="daftarLevel" class="level-grid"></div>
+        <button class="back-button" onclick="tampilkanKategori()">← Kembali ke Kategori</button>
+      </section>
 
-                <div class="stat-card">
-                    <h3>❓</h3>
-                    <p>Total Soal</p>
-                    <h2 id="totalSoal">18</h2>
-                </div>
-
-                <div class="stat-card">
-                    <h3>⭐</h3>
-                    <p>Skor Terakhir</p>
-                    <h2 id="skorTerakhir">0</h2>
-                </div>
-
-                <div class="stat-card">
-                    <h3>🏆</h3>
-                    <p>Kuis Selesai</p>
-                    <h2 id="kuisSelesai">0</h2>
-                </div>
-
+      <section id="kuis" class="container hidden">
+        <div class="quiz-card">
+          <div class="quiz-title-row">
+            <div>
+              <span class="eyebrow" id="infoLevel">LEVEL 1</span>
+              <h2 id="namaKategori">Kuis</h2>
             </div>
+            <button class="back-button" onclick="konfirmasiKeluarKuis()">← Keluar</button>
+          </div>
+          <div class="info-kuis">
+            <span id="nomorSoal">Soal 1 dari 10</span>
+            <span id="skor">Skor: 0</span>
+          </div>
+          <div class="progress-track"><div id="progressSoal" class="progress-fill"></div></div>
+          <h2 id="pertanyaan"></h2>
+          <div id="pilihanJawaban"></div>
+          <p id="pesan" aria-live="polite"></p>
+          <button id="tombolLanjut" class="primary-button hidden" onclick="soalBerikutnya()">Soal Berikutnya →</button>
+        </div>
+      </section>
 
-            <div class="dashboard-info">
-                <h3>Yuk, mulai belajar!</h3>
-                <p>
-                    Pilih kategori dan jawab pertanyaan
-                    untuk mendapatkan skor terbaik.
-                </p>
+      <section id="hasil" class="container hidden">
+        <div class="result-card">
+          <div class="result-emoji">🏆</div>
+          <h2>Kuis Selesai!</h2>
+          <p class="result-category" id="kategoriHasil"></p>
+          <p>Nilai Akhir</p>
+          <h1 id="nilaiAkhir">0</h1>
+          <div class="result-stats">
+            <div><span>✅</span><strong id="jumlahBenarHasil">0</strong><small>Jawaban Benar</small></div>
+            <div><span>❌</span><strong id="jumlahSalahHasil">0</strong><small>Jawaban Salah</small></div>
+          </div>
+          <p id="pesanHasil"></p>
+          <div id="statusLevel" class="level-result"></div>
+          <div class="result-actions">
+            <button onclick="ulangiLevel()">Ulangi Level</button>
+            <button class="secondary-button" onclick="tampilkanLevel(kategoriAktif)">Pilih Level</button>
+            <button class="secondary-button" onclick="tampilkanDashboard()">Lihat Dashboard</button>
+          </div>
+        </div>
+      </section>
 
-                <button onclick="tampilkanKategori()">
-                    Pilih Kategori
-                </button>
-            </div>
-        </section>
+      <section id="riwayat" class="container hidden">
+        <div class="page-heading">
+          <div><h2>🕘 Riwayat Permainan</h2><p>Daftar kuis yang sudah kamu selesaikan.</p></div>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>No</th><th>Kategori</th><th>Level</th><th>Benar</th><th>Salah</th><th>Nilai</th><th>Tanggal</th></tr>
+              </thead>
+              <tbody id="tabelRiwayat"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-        <!-- KATEGORI -->
-        <section id="kategori" class="container hidden">
-            <h2>📝 Pilih Kategori Kuis</h2>
-            <p>Pilih pelajaran yang ingin kamu mainkan.</p>
-
-            <div id="daftarKategori" class="kategori-grid"></div>
-        </section>
-
-        <!-- HALAMAN KUIS -->
-        <section id="kuis" class="container hidden">
-            <div class="quiz-card">
-
-                <div class="info-kuis">
-                    <span id="nomorSoal"></span>
-                    <span id="skor">Skor: 0</span>
-                </div>
-
-                <h2 id="pertanyaan"></h2>
-
-                <div id="pilihanJawaban"></div>
-
-                <p id="pesan"></p>
-
-                <button
-                    id="tombolLanjut"
-                    class="hidden"
-                    onclick="soalBerikutnya()">
-                    Soal Berikutnya →
-                </button>
-
-            </div>
-        </section>
-
-        <!-- HASIL KUIS -->
-        <section id="hasil" class="container hidden">
-            <div class="result-card">
-                <h2>🎉 Kuis Selesai!</h2>
-
-                <h1 id="nilaiAkhir"></h1>
-
-                <p id="pesanHasil"></p>
-
-                <button onclick="tampilkanKategori()">
-                    Main Lagi
-                </button>
-
-                <button onclick="tampilkanDashboard()">
-                    Lihat Dashboard
-                </button>
-            </div>
-        </section>
-
+      <section id="pencapaian" class="container hidden">
+        <div class="page-heading">
+          <div><h2>🏆 Pencapaian</h2><p>Kumpulan penghargaan dari hasil belajarmu.</p></div>
+        </div>
+        <div id="halamanPrestasi" class="achievement-grid"></div>
+        <div class="motivation-card">🏆 Terus belajar dan raih lebih banyak pencapaian!</div>
+      </section>
     </main>
+  </div>
 
-    <!-- JAVASCRIPT -->
-    <script src="./script.js"></script>
-
+  <script src="./script.js"></script>
 </body>
 </html>
